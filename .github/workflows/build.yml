@@ -11,8 +11,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Kaynak zip'ini ac
-        run: '[ -f learch-src.zip ] && unzip -o learch-src.zip || true'
-
+        run: 'for z in *.zip; do unzip -o "$z"; done'
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
